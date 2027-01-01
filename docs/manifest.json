@@ -694,8 +694,8 @@
       "size": 11778
     },
     "requirements.txt": {
-      "sha256": "e2a05701472eb784495293807f1518425f7f1c7a04f302782627e4fad4ef7505",
-      "size": 103
+      "sha256": "f5e694b3d5680ea1d5b936fab4fcb483c62a21cc2660f9d0b2a56112064b8c8f",
+      "size": 101
     },
     "src/__init__.py": {
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
