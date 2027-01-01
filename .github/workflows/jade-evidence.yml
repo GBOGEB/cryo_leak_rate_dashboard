@@ -1,0 +1,33 @@
+name: JADE evidence
+
+# JADE H05: the pytest suite, run fail-closed on the exact head by the hub's
+# reusable CI (pinned by commit, not copied). Until this file, no workflow ran
+# these tests on main.
+# The coverage floor covers four named calculation modules only. It is a
+# ratchet for H05 and does not claim H10 (no negative-test proof yet).
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jade-evidence-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  tests:
+    uses: GBOGEB/pipeline-automation-hub/.github/workflows/jade-reusable-ci.yml@1328baf794a7f3f0c2eea6bcf6109d8364d5f4f4
+    with:
+      python-version: '3.12'
+      install: python -m pip install --disable-pip-version-check --require-hashes -r requirements.lock
+      test-runner: pytest
+      test-args: -q -p no:cacheprovider tests
+      min-tests: 35
+      coverage-floor: 50
+      coverage-include: src/calc_leak_rate.py,src/compressor_reliability.py,src/config_loader.py,src/liquid_he_loss.py
