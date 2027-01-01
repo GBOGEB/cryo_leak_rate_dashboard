@@ -172,10 +172,15 @@ def build_conversion_grid(
     return pd.DataFrame(rows)
 
 
-def dimensional_proof(leak_rate_mbar_l_s: float, temperature_k: float, pressure_bar_abs: float) -> dict[str, float]:
+def dimensional_proof(
+    leak_rate_mbar_l_s: float,
+    temperature_k: float,
+    pressure_bar_abs: float,
+    reference_pressure_bar: float = 1.0,
+) -> dict[str, float]:
     """Return full worked conversion chain for transparency pages/tests."""
     q_pa_m3_s = mbar_l_s_to_pa_m3_s(leak_rate_mbar_l_s)
-    pressure_ratio = pressure_bar_abs / 1.0
+    pressure_ratio = pressure_bar_abs / reference_pressure_bar
     n_dot = (q_pa_m3_s * pressure_ratio) / (R_UNIVERSAL * temperature_k)
     m_dot_g_s = n_dot * MOLAR_MASS_HE_G_PER_MOL
     return {

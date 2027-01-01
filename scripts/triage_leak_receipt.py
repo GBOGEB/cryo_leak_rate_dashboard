@@ -9,7 +9,7 @@ def main():
     p.add_argument('--pressure-bar-abs', type=float, default=1.0)
     p.add_argument('--reference-pressure-bar', type=float, default=1.0)
     a=p.parse_args()
-    result=dimensional_proof(a.leak,a.temperature_k,a.pressure_bar_abs)
+    result=dimensional_proof(a.leak,a.temperature_k,a.pressure_bar_abs,a.reference_pressure_bar)
     # Preserve the worked dimensional proof while making the receipt contract explicit.
     result['leak_mbar_l_s']=a.leak
     result['temperature_k']=a.temperature_k
